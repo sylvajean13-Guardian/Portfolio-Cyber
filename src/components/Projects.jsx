@@ -1,11 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Bot, Search, HardDrive } from "lucide-react";
+import Link from "next/link";
+import TiltCard from "@/components/TiltCard";
+import { Bot, Search, HardDrive, Gift, ArrowRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { socials } from "@/data/portfolio";
 import { useLanguage } from "@/context/LanguageContext";
-import TiltCard from "@/components/TiltCard";
 
 const content = {
   fr: {
@@ -15,6 +15,8 @@ const content = {
     solutionLabel: "Solution",
     resultLabel: "Résultat",
     githubLabel: "Voir sur GitHub",
+    sourceLabel: "Voir le code source",
+    detailsLabel: "Voir le projet",
     statusLabels: { completed: "Terminé", "in-progress": "En cours" },
     projects: [
       {
@@ -47,6 +49,18 @@ const content = {
         technologies: ["Volatility3", "Splunk", "Wireshark", "EZTools"],
         result: "5 cas traités : triage disque, dump mémoire, page file, capture réseau (PCAP), export de logs Splunk.",
       },
+      {
+        icon: Gift,
+        category: "Développement Full Stack",
+        title: "Mini Tombola — Application Full Stack de campagne promotionnelle",
+        status: "completed",
+        github: "https://github.com/sylvajean13-Guardian/mini-tombola",
+        detailsHref: "/projects/mini-tombola",
+        problem: "Une campagne promotionnelle doit attribuer des lots de façon automatisée et contrôlée : probabilités de gain, stocks limités et une seule participation par numéro de téléphone et par jour.",
+        solution: "Conception d'une application web complète : API REST Node.js/Express, logique métier du tirage probabiliste, gestion des stocks, persistance SQLite avec transactions et contrainte d'unicité, validation des entrées avec Zod, et interface React (Vite) affichant le résultat et les statistiques.",
+        technologies: ["React", "Vite", "Node.js", "Express", "SQLite", "Zod", "Vitest", "Supertest"],
+        result: "4 tests automatisés du backend réussis (Vitest, Supertest) et build de production Vite validé. Code source publié sur GitHub avec documentation.",
+      },
     ],
   },
   en: {
@@ -56,6 +70,8 @@ const content = {
     solutionLabel: "Solution",
     resultLabel: "Result",
     githubLabel: "View on GitHub",
+    sourceLabel: "View source code",
+    detailsLabel: "View project",
     statusLabels: { completed: "Completed", "in-progress": "In Progress" },
     projects: [
       {
@@ -88,6 +104,18 @@ const content = {
         technologies: ["Volatility3", "Splunk", "Wireshark", "EZTools"],
         result: "5 cases handled: disk triage, memory dump, page file, network capture (PCAP), Splunk log export.",
       },
+      {
+        icon: Gift,
+        category: "Full Stack Development",
+        title: "Mini Tombola — Full Stack Promotional Campaign Application",
+        status: "completed",
+        github: "https://github.com/sylvajean13-Guardian/mini-tombola",
+        detailsHref: "/projects/mini-tombola",
+        problem: "A promotional campaign must award prizes in an automated and controlled way: win probabilities, limited stock, and a single entry per phone number per day.",
+        solution: "Designed a complete web application: Node.js/Express REST API, probabilistic draw business logic, stock management, SQLite persistence with transactions and a uniqueness constraint, input validation with Zod, and a React (Vite) interface displaying the result and the statistics.",
+        technologies: ["React", "Vite", "Node.js", "Express", "SQLite", "Zod", "Vitest", "Supertest"],
+        result: "4 backend automated tests passed (Vitest, Supertest) and the Vite production build succeeded. Source code published on GitHub with documentation.",
+      },
     ],
   },
 };
@@ -106,7 +134,7 @@ export default function Projects() {
           <h2 className="mt-4 text-4xl font-bold text-[var(--text)] sm:text-5xl">{t.title}</h2>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2">
           {t.projects.map((project, index) => {
             const Icon = project.icon;
             return (
@@ -167,15 +195,26 @@ export default function Projects() {
                   ))}
                 </div>
 
-                <a
-                  href={socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--secondary)] transition hover:text-[var(--text)]"
-                >
-                  <FaGithub size={16} />
-                  {t.githubLabel}
-                </a>
+                <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-6">
+                  {project.detailsHref && (
+                    <Link
+                      href={project.detailsHref}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] transition hover:underline"
+                    >
+                      {t.detailsLabel}
+                      <ArrowRight size={15} />
+                    </Link>
+                  )}
+                  <a
+                    href={project.github || socials.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--secondary)] transition hover:text-[var(--text)]"
+                  >
+                    <FaGithub size={16} />
+                    {project.github ? t.sourceLabel : t.githubLabel}
+                  </a>
+                </div>
               </TiltCard>
             );
           })}

@@ -56,7 +56,7 @@ export default function Navbar() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <a href="#home" className="font-heading text-lg font-bold tracking-tight text-[var(--text)]">
+          <a href="/#home" className="font-heading text-lg font-bold tracking-tight text-[var(--text)]">
             {siteConfig.name}
             <span className="text-[var(--primary)]">.</span>
           </a>
@@ -66,7 +66,7 @@ export default function Navbar() {
             {navLinks.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
+                href={`/${link.href}`}
                 className="transition hover:text-[var(--text)]"
               >
                 {link.label}
@@ -148,7 +148,7 @@ export default function Navbar() {
               {navLinks.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={`/${link.href}`}
                   onClick={closeMobile}
                   className="rounded-lg px-3 py-3 text-[var(--muted)] transition hover:bg-black/5 hover:text-[var(--text)]"
                 >
