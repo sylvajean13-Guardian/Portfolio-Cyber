@@ -12,6 +12,7 @@ const content = {
       {src: "/images/activities/bootcamp tech4peace.jpeg", caption: "Cérémonie de clôture du Bootcamp Tech4Peace, Thiès, Sénégal, juin 2026",},
       {src: "/images/activities/soutenance.jpeg", caption: "Soutenance du Master professionnel en cybersécurité, Tunis, juillet 2026",},
       {src: "/images/activities/remise de diplome.jpeg", caption: "Remise de diplôme du Master professionnel en cybersécurité, Tunis, juillet 2026",},
+      {src: "/images/activities/forum.jpeg", caption: "Forum des ambassadeurs de la paix numérique, Grand Bassam, Côte d'Ivoire, Décembre 2026",},
     ],
   },
 
@@ -22,6 +23,7 @@ const content = {
       {src: "/images/activities/bootcamp tech4peace.jpeg",caption: "Tech4Peace Bootcamp Closing Ceremony, Thiès, Senegal, June 2026",},
       {src: "/images/activities/soutenance.jpeg", caption: "Cybersecurity Professional Master's Thesis Defense, Tunis, July 2026",},
       { src: "/images/activities/remise de diplome.jpeg", caption: "Cybersecurity Professional Master's Degree Graduation Ceremony, Tunis, July 2026",},
+      {src: "/images/activities/forum.jpeg", caption: "Digital Peace Ambassadors Forum, Grand-Bassam, Côte d’Ivoire, December 2026",},
     ],
   },
 };
